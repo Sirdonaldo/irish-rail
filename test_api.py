@@ -20,3 +20,9 @@ stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 file = Path("data") / f"dundalk_{stamp}.xml"
 file.write_text(reply)
 print("Saved", file)
+
+# Every stop for one train
+movements = get("getTrainMovementsXML", TrainId="A122", TrainDate="28 Dec 2026")
+file = Path("data") / f"A122_{stamp}.xml"
+file.write_text(movements)
+print("Saved", file)
