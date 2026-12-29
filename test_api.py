@@ -1,5 +1,5 @@
 import requests
-
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path 
 
@@ -22,7 +22,14 @@ file.write_text(reply)
 print("Saved", file)
 
 # Every stop for one train
-movements = get("getTrainMovementsXML", TrainId="A122", TrainDate="28 Dec 2026")
-file = Path("data") / f"A122_{stamp}.xml"
-file.write_text(movements)
-print("Saved", file)
+old = Path("data/dundalk_20261228T171816Z.xml").read_text()
+ns = {"ir": "http://api.irishrail.ie/realtime/"}
+root = ET.fromstring(old)
+
+for train in root.findall("ir:objStationData", ns):
+    code = train.findtext("ir:Traincode", namespaces=ns).strip()
+    date = train.findtext("ir:Traindate", namespaces=ns)
+    movements = get("getTrainMovementsXML", TrainId=code, TrainDate=date)
+    file = Path("data") / f"{code}_{stamp}.xml"
+    file.write_text(movements)
+    print("Saved", file)
