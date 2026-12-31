@@ -19,3 +19,4 @@
 - Collector runs in AWS Lambda and saves raw XML to S3
 - Gave the function least-privilege access to one bucket
 - Fixed AccessDenied: policy was on the old function's role
+- Stops fetching a train once it arrives or after 4 hours
