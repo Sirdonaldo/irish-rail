@@ -22,9 +22,8 @@ file.write_text(reply)
 print("Saved", file)
 
 # Every stop for one train
-old = Path("data/dundalk_20261228T171816Z.xml").read_text()
 ns = {"ir": "http://api.irishrail.ie/realtime/"}
-root = ET.fromstring(old)
+root = ET.fromstring(reply)
 
 for train in root.findall("ir:objStationData", ns):
     code = train.findtext("ir:Traincode", namespaces=ns).strip()
