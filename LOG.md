@@ -9,3 +9,8 @@
 ## 2026-12-28
 - **Did:** Fetched one train's movements; A122 reached Dundalk 1m18s late
 - **Learned:** Actual times appear after the train passes; expected times are only predictions
+
+## 2026-12-31
+- **Did:** Loop now uses the live station list
+- **Problem:** Trains drop off the list after passing Dundalk
+- **Learned:** Save train codes and fetch their journeys later
