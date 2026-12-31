@@ -14,3 +14,8 @@
 - **Did:** Loop now uses the live station list
 - **Problem:** Trains drop off the list after passing Dundalk
 - **Learned:** Save train codes and fetch their journeys later
+
+## 2026-12-31 (AWS)
+- Collector runs in AWS Lambda and saves raw XML to S3
+- Gave the function least-privilege access to one bucket
+- Fixed AccessDenied: policy was on the old function's role
